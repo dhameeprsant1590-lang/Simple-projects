@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quick reference to common Termux commands and what they do.">
+  <title>Termux Command Guide</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1110; --panel:#111b18; --panel-2:#17231f; --line:#293a33; --text:#e8f1ec; --muted:#a4b6ac; --green:#8ce0ad; --mint:#c3f4d1; --amber:#f1c77d; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 50% -20%,#1a3528 0,var(--bg) 58%); color:var(--text); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { width:min(1100px,calc(100% - 32px)); margin:0 auto; padding:52px 0 64px; }
+    header { margin-bottom:28px; }
+    .eyebrow { color:var(--green); font:700 .75rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:10px 0 8px; font-size:clamp(2rem,6vw,3.5rem); line-height:1.08; letter-spacing:-.045em; }
+    .intro { max-width:680px; margin:0; color:var(--muted); }
+    .tip { margin:22px 0 30px; padding:14px 17px; border:1px solid #385441; border-radius:12px; background:#14251b; color:#cbe9d2; }
+    .tip strong { color:var(--mint); }
+    .section-title { display:flex; align-items:center; gap:10px; margin:30px 0 10px; font-size:1.15rem; }
+    .section-title::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 14px #8ce0ad88; }
+    .table-shell { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    table { width:100%; border-collapse:collapse; min-width:650px; }
+    th,td { padding:12px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); background:var(--panel-2); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; }
+    tbody tr:last-child td { border-bottom:0; }
+    tbody tr:hover { background:#ffffff06; }
+    td:first-child { width:29%; }
+    code { color:var(--mint); font:.92em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+    .caution { color:var(--amber); }
+    footer { margin-top:26px; color:var(--muted); font-size:.88rem; }
+    @media(max-width:600px) { .wrap { width:min(100% - 22px,1100px); padding-top:34px; } th,td { padding:10px 12px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Quick reference · Android terminal</div>
+      <h1>Termux command guide</h1>
+      <p class="intro">Common commands for moving around, managing files, installing tools, and checking your Termux session.</p>
+    </header>
+    <aside class="tip"><strong>Good to know:</strong> Commands are case-sensitive. Type a command and press Enter. Replace example names such as <code>file.txt</code> with your own.</aside>
+
+    <h2 class="section-title">Getting started</h2>
+    <div class="table-shell"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Example / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>help</code></td><td>Shows help for the shell's built-in commands.</td><td><code>help</code></td></tr>
+        <tr><td><code>command --help</code></td><td>Often displays a command's usage and options.</td><td><code>ls --help</code></td></tr>
+        <tr><td><code>man command</code></td><td>Opens a detailed manual, when its manual page is installed.</td><td><code>man ls</code></td></tr>
+        <tr><td><code>clear</code></td><td>Clears the visible terminal screen.</td><td>Scrollback may still be available.</td></tr>
+        <tr><td><code>exit</code></td><td>Closes the current shell session.</td><td>Pressing Ctrl+D usually does the same.</td></tr>
+        <tr><td><code>pwd</code></td><td>Prints the path of the current directory.</td><td>Useful to check where you are.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">Moving around</h2>
+    <div class="table-shell"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Example / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>ls</code></td><td>Lists files and folders in a directory.</td><td><code>ls -la</code> includes hidden files and details.</td></tr>
+        <tr><td><code>cd folder</code></td><td>Changes to a directory.</td><td><code>cd ..</code> goes up one level; <code>cd ~</code> goes home.</td></tr>
+        <tr><td><code>find path -name 'pattern'</code></td><td>Searches for files or folders by name.</td><td><code>find . -name '*.txt'</code></td></tr>
+        <tr><td><code>tree</code></td><td>Shows folders and files as a directory tree, if installed.</td><td>Install with <code>pkg install tree</code>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">Files and folders</h2>
+    <div class="table-shell"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Example / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>mkdir name</code></td><td>Creates a directory.</td><td><code>mkdir notes</code></td></tr>
+        <tr><td><code>touch file</code></td><td>Creates an empty file, or updates its timestamp.</td><td><code>touch todo.txt</code></td></tr>
+        <tr><td><code>cp source target</code></td><td>Copies a file. Add <code>-r</code> to copy a directory and its contents.</td><td><code>cp notes.txt backup.txt</code></td></tr>
+        <tr><td><code>mv source target</code></td><td>Moves or renames a file or directory.</td><td><code>mv old.txt new.txt</code></td></tr>
+        <tr><td><code>cat file</code></td><td>Prints a file's contents in the terminal.</td><td><code>cat notes.txt</code></td></tr>
+        <tr><td><code>less file</code></td><td>Reads a file one screen at a time.</td><td>Press <code>q</code> to quit.</td></tr>
+        <tr><td><code>head -n 10 file</code></td><td>Shows the first lines of a file.</td><td><code>head -n 10 log.txt</code></td></tr>
+        <tr><td><code>tail -n 10 file</code></td><td>Shows the last lines of a file.</td><td><code>tail -f log.txt</code> follows new lines.</td></tr>
+        <tr><td><code>grep 'text' file</code></td><td>Finds lines containing text.</td><td><code>grep 'error' log.txt</code></td></tr>
+        <tr><td><code>rm file</code></td><td>Deletes a file.</td><td class="caution">Deletion may be permanent; check the path first.</td></tr>
+        <tr><td><code>rmdir folder</code></td><td>Removes an empty directory.</td><td>It will not remove a directory containing files.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">Packages and storage</h2>
+    <div class="table-shell"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Example / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>pkg update</code></td><td>Refreshes the list of available packages.</td><td>A good first step before installing tools.</td></tr>
+        <tr><td><code>pkg upgrade</code></td><td>Upgrades installed packages.</td><td>Review the package manager's prompt before confirming.</td></tr>
+        <tr><td><code>pkg install name</code></td><td>Installs a package.</td><td><code>pkg install python</code></td></tr>
+        <tr><td><code>pkg uninstall name</code></td><td>Removes an installed package.</td><td><code>pkg uninstall python</code></td></tr>
+        <tr><td><code>pkg search word</code></td><td>Searches package names and descriptions.</td><td><code>pkg search editor</code></td></tr>
+        <tr><td><code>termux-setup-storage</code></td><td>Sets up access to shared Android storage.</td><td>Grant Android permission when prompted; shared files are usually under <code>~/storage/shared</code>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="section-title">Session and system info</h2>
+    <div class="table-shell"><table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Example / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>whoami</code></td><td>Prints the current user name.</td><td></td></tr>
+        <tr><td><code>date</code></td><td>Shows the current date and time.</td><td></td></tr>
+        <tr><td><code>df -h</code></td><td>Shows available and used disk space.</td><td><code>-h</code> uses readable units such as MB and GB.</td></tr>
+        <tr><td><code>du -sh folder</code></td><td>Shows the total size of a folder.</td><td><code>du -sh ~/storage/shared</code></td></tr>
+        <tr><td><code>ps</code></td><td>Lists processes running in the session.</td><td><code>ps -ef</code> shows more detail.</td></tr>
+        <tr><td><code>top</code></td><td>Displays a live view of running processes.</td><td>Press <code>q</code> to quit.</td></tr>
+        <tr><td><code>echo text</code></td><td>Prints text or the value of a variable.</td><td><code>echo $HOME</code> shows your home path.</td></tr>
+      </tbody>
+    </table></div>
+    <footer>Command options can vary by tool version. For details, try <code>command --help</code> or install and read its manual page.</footer>
+  </main>
+</body>
+</html>
